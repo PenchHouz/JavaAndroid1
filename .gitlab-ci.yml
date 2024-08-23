@@ -1,0 +1,25 @@
+stages:
+  - compliance
+  - test
+
+compliance-job:
+  tags:
+      - comp2100
+  stage: compliance
+  script:
+   - bash /home/Labs/shared/labCallerLoop.sh build "${GITLAB_USER_LOGIN}" "${GITLAB_USER_NAME}" "${CI_PROJECT_NAME}" "$CI_PROJECT_DIR"
+
+
+
+test-job:
+  tags:
+      - comp2100
+  stage: test
+  allow_failure: true
+  script:
+   - bash /home/Labs/shared/labCallerLoop.sh test "${GITLAB_USER_LOGIN}" "${GITLAB_USER_NAME}" "${CI_PROJECT_NAME}" "$CI_PROJECT_DIR"
+  artifacts:
+    reports:
+      junit:
+        - "${CI_PROJECT_DIR}/reports/*.xml"
+
