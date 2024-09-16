@@ -1,7 +1,9 @@
 package com.example.myapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -28,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
         ArrayList<String> your_array = new ArrayList<>();
+
         your_array.add("https://www.anu.edu.au/");
         your_array.add("https://www.google.com/");
         ArrayAdapter adapter = new ArrayAdapter(this,android.R.layout.simple_list_item_1,your_array);
@@ -53,6 +56,15 @@ public class MainActivity extends AppCompatActivity {
                     // 清空 EditText
                     urlEditText.setText("");
                 }
+            }
+        });
+        your_ListView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                String selectedUrl = your_array.get(position); // 获取点击的URL
+                Intent intent = new Intent(getApplicationContext(), ActivityWeb.class);
+                intent.putExtra("URL", selectedUrl); // 传递URL到WebView Activity
+                startActivity(intent);
             }
         });
     }
