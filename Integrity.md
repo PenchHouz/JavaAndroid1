@@ -18,16 +18,16 @@ and understand the consequences of me breaching those rules. I confirm that my a
 
 **Signed:**
 
-Name:
+Name: Zhiyuan Hou
 
-UID:
+UID: u7709316
 
-Date:
+Date: 2024-09-17
 
 
 ### Questions (answer before final submission):
 1) You completed this work (tick the most appropriate option): 
-- [ ] by yourself without the help of others; 
+- [X] by yourself without the help of others; 
 - [ ] in a pair; or,
 - [ ] with Gen AI tools (e.g., ChatGPT, Co-Pilot).
 
@@ -41,4 +41,4 @@ Date:
 > \<your answer here>
 
 4) How long did it take to complete this assignment (in minutes)?
-> \<your answer here> minutes
+> 40 minutes
